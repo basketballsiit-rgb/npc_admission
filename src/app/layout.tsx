@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Sarabun, Prompt } from "next/font/google";
 import "./globals.css";
 
@@ -33,6 +34,11 @@ export default function RootLayout({
     >
       <body className="min-h-full font-sans bg-slate-50 text-slate-800 flex flex-col">
         {children}
+        <Script
+          src="https://service.npc.ac.th/ovec_guru/widget.js"
+          data-widget-key="wk_18ecd19b2edaecf7"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

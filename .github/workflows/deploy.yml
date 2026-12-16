@@ -88,6 +88,7 @@ jobs:
           sleep 2
           $PM2_CMD start ecosystem.config.js
           $PM2_CMD save
+          $PM2_CMD startup systemd -u root --hp /root 2>/dev/null || $PM2_CMD startup 2>/dev/null || true
 
           # รอให้ Next.js เริ่มต้นการทำงานและตรวจสอบพอร์ต 3007
           READY=0
